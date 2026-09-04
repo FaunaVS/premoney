@@ -1,0 +1,58 @@
+import type { Anchors, BerkusInputs, MethodResult } from "../types.ts";
+import { fmt } from "../benchmarks.ts";
+
+export const BERKUS_MAX_PER_FACTOR_USD = 500_000;
+
+export const BERKUS_FACTORS: Array<{ key: keyof BerkusInputs; label: string }> = [
+  { key: "soundIdea", label: "Sound idea (basic value, product risk)" },
+  { key: "prototype", label: "Prototype (technology risk)" },
+  { key: "qualityTeam", label: "Quality management team (execution risk)" },
+  { key: "strategicRelationships", label: "Strategic relationships (market risk)" },
+  { key: "productRollout", label: "Product rollout or sales (production risk)" },
+];
+
+/**
+ * Dave Berkus, 1990s, revised 2016: up to 500k USD for each of five risk
+ * reducing milestones, so a pre-revenue company tops out at 2.5M USD. Scores
+ * run 0 to 1 per factor. The scale lets a region with cheaper rounds shrink
+ * the cap; the result records when it is used.
+ */
+export function berkus(inputs: BerkusInputs, anchors: Anchors = {}): MethodResult {
+  const scale = anchors.berkusScale ?? 1;
+  const cap = BERKUS_MAX_PER_FACTOR_USD * scale;
+  const breakdown: Record<string, number> = {};
+  const basis: string[] = [];
+  const notes: string[] = [];
+  let total = 0;
+
+  for (const { key, label } of BERKUS_FACTORS) {
+    const score = clamp01(inputs[key], key, notes);
+    const value = Math.round(score * cap);
+    breakdown[key] = value;
+    total += value;
+    basis.push(`${label}: ${score.toFixed(2)} x ${fmt(cap)} = ${fmt(value)}.`);
+  }
+  basis.push(`Sum of five factors: ${fmt(total)} (maximum ${fmt(cap * 5)}).`);
+  if (scale !== 1) notes.push(`Berkus per-factor cap scaled by ${scale} on request; the original method uses ${fmt(BERKUS_MAX_PER_FACTOR_USD)}.`);
+
+  return {
+    method: "berkus",
+    preMoneyUsd: total,
+    basis,
+    breakdown,
+    sources: [{ label: "Dave Berkus, The Berkus Method, as revised 2016", url: "https://berkonomics.com/?p=2752", asOf: "2016" }],
+    notes,
+  };
+}
+
+function clamp01(value: number, key: string, notes: string[]): number {
+  if (Number.isNaN(value) || value === undefined) {
+    notes.push(`Berkus factor "${key}" missing, treated as 0.`);
+    return 0;
+  }
+  if (value < 0 || value > 1) {
+    notes.push(`Berkus factor "${key}" was ${value}, clamped to the 0 to 1 range.`);
+    return Math.min(1, Math.max(0, value));
+  }
+  return value;
+}

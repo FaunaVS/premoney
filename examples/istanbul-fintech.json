@@ -1,0 +1,8 @@
+{
+  "company": { "name": "Example Istanbul fintech", "region": "TR", "stage": "pre-seed", "sector": "fintech", "roundSizeUsd": 250000 },
+  "anchors": { "preMoneyAnchorUsd": 2500000, "anchorSource": "Replace with the median of comparable caps the founder has seen; see benchmarks/README.md" },
+  "berkus": { "soundIdea": 0.8, "prototype": 0.6, "qualityTeam": 0.8, "strategicRelationships": 0.5, "productRollout": 0.1 },
+  "scorecard": { "team": 1.2, "market": 1.1, "product": 0.9, "competition": 0.8, "salesMarketing": 0.9, "additionalInvestment": 1.0, "other": 1.0 },
+  "riskFactor": { "management": 1, "stage": -1, "legislation": -1, "manufacturing": 0, "sales": 0, "funding": -1, "competition": 0, "technology": 1, "litigation": 0, "international": 0, "reputation": 0, "exit": 0 },
+  "vc": { "exitYearRevenueUsd": 6000000, "targetMultiple": 20, "investmentUsd": 250000, "expectedFutureDilution": 0.45 }
+}

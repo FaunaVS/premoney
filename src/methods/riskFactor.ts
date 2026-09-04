@@ -1,0 +1,66 @@
+import type { MethodResult, RiskFactorInputs, RiskRating, Source } from "../types.ts";
+import { fmt } from "../benchmarks.ts";
+import type { ScorecardAnchor } from "./scorecard.ts";
+
+export const RISK_STEP_USD = 250_000;
+
+export const RISK_FACTORS: Array<{ key: keyof RiskFactorInputs; label: string }> = [
+  { key: "management", label: "Management risk" },
+  { key: "stage", label: "Stage of the business" },
+  { key: "legislation", label: "Legislation and political risk" },
+  { key: "manufacturing", label: "Manufacturing or supply risk" },
+  { key: "sales", label: "Sales and marketing risk" },
+  { key: "funding", label: "Funding and capital raising risk" },
+  { key: "competition", label: "Competition risk" },
+  { key: "technology", label: "Technology risk" },
+  { key: "litigation", label: "Litigation risk" },
+  { key: "international", label: "International risk" },
+  { key: "reputation", label: "Reputation risk" },
+  { key: "exit", label: "Potential lucrative exit" },
+];
+
+/**
+ * Risk Factor Summation (Ohio TechAngels): start from the same regional
+ * anchor and move it 250k USD per notch across twelve risks, each rated from
+ * -2 to +2. Positive ratings mean the risk is lower than average.
+ */
+export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardAnchor | null): MethodResult {
+  const sources: Source[] = [
+    { label: "Ohio TechAngels, Risk Factor Summation Method", url: "https://www.angelcapitalassociation.org/", asOf: "2009" },
+  ];
+  if (!anchor) {
+    return {
+      method: "risk-factor-summation",
+      preMoneyUsd: null,
+      basis: [],
+      breakdown: {},
+      sources,
+      notes: ["No pre-money anchor available for this region and stage. Provide anchors.preMoneyAnchorUsd with its source, or pick a region the benchmarks cover."],
+    };
+  }
+
+  const basis = [...anchor.basis];
+  const breakdown: Record<string, number> = {};
+  const notes: string[] = [];
+  let adjustment = 0;
+  for (const { key, label } of RISK_FACTORS) {
+    const rating = validRating(inputs[key], key, notes);
+    const delta = rating * RISK_STEP_USD;
+    breakdown[key] = delta;
+    adjustment += delta;
+    if (rating !== 0) basis.push(`${label}: ${rating > 0 ? "+" : ""}${rating} notch = ${delta >= 0 ? "+" : ""}${fmt(delta)}.`);
+  }
+  const preMoney = Math.max(0, anchor.preMoneyUsd + adjustment);
+  basis.push(`Anchor ${fmt(anchor.preMoneyUsd)} ${adjustment >= 0 ? "+" : "-"} ${fmt(Math.abs(adjustment))} = ${fmt(preMoney)}.`);
+  if (anchor.preMoneyUsd + adjustment < 0) notes.push("Adjustments pushed the value below zero; floored at zero.");
+
+  return { method: "risk-factor-summation", preMoneyUsd: Math.round(preMoney), basis, breakdown, sources: [anchor.source, ...sources], notes };
+}
+
+function validRating(value: RiskRating | undefined, key: string, notes: string[]): RiskRating {
+  if (value === undefined || ![-2, -1, 0, 1, 2].includes(value)) {
+    notes.push(`Risk factor "${key}" missing or out of range, treated as neutral (0).`);
+    return 0;
+  }
+  return value;
+}

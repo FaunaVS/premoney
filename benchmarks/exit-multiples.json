@@ -1,0 +1,30 @@
+{
+  "$comment": "EV/Sales by sector, US listed companies, from Aswath Damodaran's January 2026 industry data at NYU Stern. Refreshed once a year in January. The sector key is what the input's company.sector must match. Public multiples overstate private exit prices; the VC method flags this.",
+  "rows": [
+    { "sector": "software", "label": "Software (System & Application)", "evToSales": 11.41, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "internet", "label": "Software (Internet)", "evToSales": 9.56, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "gaming", "label": "Software (Entertainment)", "evToSales": 9.13, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "information-services", "label": "Information Services", "evToSales": 2.21, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "health-it", "label": "Healthcare Information and Technology", "evToSales": 5.31, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "healthcare-products", "label": "Healthcare Products", "evToSales": 4.76, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "biotech", "label": "Drugs (Biotechnology)", "evToSales": 7.92, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "fintech", "label": "Financial Svcs. (Non-bank & Insurance)", "evToSales": 18.91, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "ecommerce", "label": "Retail (General)", "evToSales": 2.11, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "business-services", "label": "Business & Consumer Services", "evToSales": 2.53, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "advertising", "label": "Advertising", "evToSales": 2.12, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "education", "label": "Education", "evToSales": 1.99, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "cleantech", "label": "Green & Renewable Energy", "evToSales": 7.87, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "transportation", "label": "Transportation", "evToSales": 1.64, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "semiconductor", "label": "Semiconductor", "evToSales": 15.70, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "entertainment", "label": "Entertainment", "evToSales": 4.33, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "food", "label": "Food Processing", "evToSales": 1.47, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "restaurants", "label": "Restaurant/Dining", "evToSales": 4.17, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "telecom", "label": "Telecom. Services", "evToSales": 2.61, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "proptech", "label": "Real Estate (Operations & Services)", "evToSales": 1.46, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "hardware", "label": "Electronics (Consumer & Office)", "evToSales": 0.91, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "machinery", "label": "Machinery", "evToSales": 3.43, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "apparel", "label": "Apparel", "evToSales": 1.59, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "recreation", "label": "Recreation", "evToSales": 1.94, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" },
+    { "sector": "market", "label": "Total Market", "evToSales": 3.97, "source": "Damodaran, NYU Stern", "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/psdata.html", "asOf": "2026-01" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "premoney",
+  "version": "0.1.0",
+  "description": "Pre-revenue startup valuation engine: Berkus, Scorecard, Risk Factor Summation and the VC method, side by side, with sourced benchmarks. Built for founders and for AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "premoney": "./dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "benchmarks", "skills", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build && npm test",
+    "dev": "node src/cli.ts"
+  },
+  "keywords": ["startup", "valuation", "pre-money", "pre-seed", "berkus", "scorecard", "risk-factor-summation", "vc-method", "founders", "agent-skill", "claude-code"],
+  "repository": { "type": "git", "url": "https://github.com/FaunaVS/premoney.git" },
+  "homepage": "https://github.com/FaunaVS/premoney#readme",
+  "author": "Fauna Venture Studio (https://fauna-studio.com)",
+  "devDependencies": { "typescript": "^5.9.0", "@types/node": "^22.0.0" }
+}

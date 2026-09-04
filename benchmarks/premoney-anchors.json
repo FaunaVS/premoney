@@ -1,0 +1,15 @@
+{
+  "$comment": "Pre-money anchors by region, stage and round size. Every row names its source and date. Post-money rows are converted to pre-money by the engine by subtracting the round size. Add a region by adding rows; never add a row without a public or documented source.",
+  "rows": [
+    { "region": "US", "stage": "pre-seed", "metric": "median_post_money_safe_cap_usd", "roundSizeMinUsd": 0, "roundSizeMaxUsd": 249999, "valueUsd": 10000000, "source": "Carta, State of Pre-Seed Q2 2026", "url": "https://carta.com/data/state-of-pre-seed-q2-2026/", "asOf": "2026-Q2" },
+    { "region": "US", "stage": "pre-seed", "metric": "median_post_money_safe_cap_usd", "roundSizeMinUsd": 250000, "roundSizeMaxUsd": 499999, "valueUsd": 12000000, "source": "Carta, State of Pre-Seed Q2 2026", "url": "https://carta.com/data/state-of-pre-seed-q2-2026/", "asOf": "2026-Q2" },
+    { "region": "US", "stage": "pre-seed", "metric": "median_post_money_safe_cap_usd", "roundSizeMinUsd": 500000, "roundSizeMaxUsd": 999999, "valueUsd": 12500000, "source": "Carta, State of Pre-Seed Q2 2026", "url": "https://carta.com/data/state-of-pre-seed-q2-2026/", "asOf": "2026-Q2" },
+    { "region": "US", "stage": "pre-seed", "metric": "median_post_money_safe_cap_usd", "roundSizeMinUsd": 1000000, "roundSizeMaxUsd": 2499999, "valueUsd": 18000000, "source": "Carta, State of Pre-Seed Q2 2026", "url": "https://carta.com/data/state-of-pre-seed-q2-2026/", "asOf": "2026-Q2" },
+    { "region": "US", "stage": "pre-seed", "metric": "median_post_money_safe_cap_usd", "roundSizeMinUsd": 2500000, "roundSizeMaxUsd": null, "valueUsd": 35000000, "source": "Carta, State of Pre-Seed Q2 2026", "url": "https://carta.com/data/state-of-pre-seed-q2-2026/", "asOf": "2026-Q2" },
+    { "region": "US", "stage": "seed", "metric": "median_post_money_valuation_usd", "roundSizeMinUsd": 0, "roundSizeMaxUsd": null, "valueUsd": 24000000, "source": "Carta seed data for Q4 2025, as reported by Value Add VC", "url": "https://valueaddvc.com/blog/startup-funding-rounds-in-2025-whats-normal-at-pre-seed-seed-a-and-b", "asOf": "2025-Q4", "note": "Secondary citation. Replace with the Carta State of Private Markets figure once the Q4 2025 report is checked directly." }
+  ],
+  "pending": [
+    { "region": "TR", "note": "No public source publishes a Türkiye pre-seed or seed median valuation. KPMG and 212's Türkiye Startup Yatırımları 2025 gives deal counts and volume only. Planned: a Fauna curated median from anonymised deal flow, published here with its methodology.", "url": "https://kpmg.com/tr/tr/insights/2026/03/turkiye-startup-yatirimlari-2025.html" },
+    { "region": "EU", "note": "Candidate sources: Carta Europe reports, Dealroom. Not yet added." }
+  ]
+}
