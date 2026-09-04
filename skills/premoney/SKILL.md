@@ -31,6 +31,12 @@ Write the answers to a JSON file matching the shape from `npx premoney example`,
 npx premoney compute input.json --format md
 ```
 
+Until the package is on npm, or when working from a checkout, run the same command from the repository instead:
+
+```bash
+node /path/to/premoney/src/cli.ts compute input.json --format md
+```
+
 Use `--format json` when you need the breakdown programmatically. The command needs Node 22.18 or newer.
 
 ## Write-up
