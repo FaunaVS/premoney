@@ -22,5 +22,5 @@
   "homepage": "https://github.com/FaunaVS/premoney#readme",
   "bugs": { "url": "https://github.com/FaunaVS/premoney/issues" },
   "author": "Fauna Venture Studio (https://fauna-studio.com)",
-  "devDependencies": { "typescript": "^5.9.0", "@types/node": "^22.0.0" }
+  "devDependencies": { "typescript": "^7.0.2", "@types/node": "^26.6.12" }
 }
