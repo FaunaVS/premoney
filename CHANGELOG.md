@@ -11,7 +11,6 @@ First public release.
 ### Added
 
 - Open source groundwork: contributing guide, code of conduct, issue and pull request templates, Dependabot, and CI on Node 22 and 24.
-
 - Four pre-revenue valuation methods: Berkus, Scorecard, Risk Factor Summation and the VC method.
 - Triangulation with median, range, spread and a confidence level.
 - Benchmarks: Carta US pre-seed SAFE caps by round size, US seed median post-money, Damodaran EV/Sales by sector.
