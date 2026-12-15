@@ -4,7 +4,7 @@
   "description": "Pre-revenue startup valuation engine: Berkus, Scorecard, Risk Factor Summation and the VC method, side by side, with sourced benchmarks. Built for founders and for AI agents.",
   "license": "MIT",
   "type": "module",
-  "bin": { "premoney": "./dist/cli.js" },
+  "bin": { "premoney": "dist/cli.js" },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
@@ -18,7 +18,7 @@
     "dev": "node src/cli.ts"
   },
   "keywords": ["startup", "valuation", "pre-money", "pre-seed", "berkus", "scorecard", "risk-factor-summation", "vc-method", "founders", "agent-skill", "claude-code"],
-  "repository": { "type": "git", "url": "https://github.com/FaunaVS/premoney.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/FaunaVS/premoney.git" },
   "homepage": "https://github.com/FaunaVS/premoney#readme",
   "bugs": { "url": "https://github.com/FaunaVS/premoney/issues" },
   "author": "Fauna Venture Studio (https://fauna-studio.com)",
