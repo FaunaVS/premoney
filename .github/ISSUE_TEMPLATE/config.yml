@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/FaunaVS/premoney/security/advisories/new
+    about: Report privately instead of opening an issue. See SECURITY.md.
+  - name: How the methods work
+    url: https://github.com/FaunaVS/premoney#the-methods
+    about: Berkus, Scorecard, Risk Factor Summation and the VC method, with their sources.

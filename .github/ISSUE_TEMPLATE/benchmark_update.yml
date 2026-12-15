@@ -1,0 +1,59 @@
+name: Benchmark update
+description: A newer number, a missing region or a better source for the benchmark data
+labels: ["benchmarks"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Benchmark data is the most useful thing you can contribute. A row is merged only with a public or documented, dated source; the rules are in [benchmarks/README.md](../blob/main/benchmarks/README.md).
+        You are welcome to skip the issue and open a pull request directly.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options:
+        - Refresh an existing value
+        - Add a new region
+        - Add or fix an exit multiple
+        - Question a source
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region, stage or sector
+      placeholder: EU pre-seed, or sector "fintech"
+    validations:
+      required: true
+  - type: textarea
+    id: number
+    attributes:
+      label: The number
+      description: The value, its unit, and whether it is pre-money or post-money, median or mean.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Where you read it. A link to the exact report or table.
+    validations:
+      required: true
+  - type: input
+    id: asof
+    attributes:
+      label: Period covered
+      placeholder: 2026-Q3
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Sample size, how the source collects the data, caveats.
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I am happy to open the pull request myself

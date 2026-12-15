@@ -1,0 +1,50 @@
+name: Bug report
+description: The engine, the CLI or the skill does something wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The input JSON that reproduces the problem is worth more than anything else here.
+
+        A valuation you disagree with is not necessarily a bug: if the arithmetic follows the published method, a *Benchmark update* or an idea issue may fit better.
+        Found a security problem? Please don't file it here; see [SECURITY.md](../blob/main/SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you got, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The smallest input JSON that reproduces it. Remove anything confidential; made-up numbers are fine if the bug still shows.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      render: text
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options:
+        - CLI (npx premoney)
+        - Library (import from "premoney")
+        - Agent skill
+        - Run from a checkout
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: premoney version and the output of `node --version`.
+      placeholder: premoney 0.1.0, Node v22.18.0
+    validations:
+      required: true
