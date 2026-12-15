@@ -1,0 +1,19 @@
+# Changelog
+
+Notable changes, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org). A changed benchmark value is a minor release, because outputs move.
+
+## Unreleased
+
+### Added
+
+- Open source groundwork: contributing guide, code of conduct, issue and pull request templates, Dependabot, and CI on Node 22 and 24.
+
+## 0.1.0
+
+### Added
+
+- Four pre-revenue valuation methods: Berkus, Scorecard, Risk Factor Summation and the VC method.
+- Triangulation with median, range, spread and a confidence level.
+- Benchmarks: Carta US pre-seed SAFE caps by round size, US seed median post-money, Damodaran EV/Sales by sector.
+- CLI with `compute`, `example` and `benchmarks`, JSON and Markdown output.
+- Agent skill in `skills/premoney/SKILL.md`.
