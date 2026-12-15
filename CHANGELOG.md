@@ -4,6 +4,10 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Fixed
+
+- `premoney --help` now shows the `--run` flag on the `example` line and says that `--format` applies to the result printed with `--run`.
+
 ## 0.1.0 (2026-12-15)
 
 First public release, published on npm as `@faunavs/premoney`. The command it installs is still `premoney`.

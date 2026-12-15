@@ -10,9 +10,10 @@ const USAGE = `premoney: pre-revenue startup valuation, four methods side by sid
 
 Usage:
   premoney compute <input.json | -> [--format json|md]   Run the methods on an input file (or stdin with -)
-  premoney example [--format json|md]                    Print a worked example input, or its result with --run
+  premoney example [--run] [--format json|md]            Print a worked example input; with --run, print its result instead
   premoney benchmarks                                    List the bundled benchmark rows and their sources
 
+With "example", --format applies with --run; the example input itself is always JSON.
 Input shape: see README.md or run "premoney example".`;
 
 function main(argv: string[]): number {
