@@ -6,7 +6,7 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## 0.1.0 (2026-12-15)
 
-First public release.
+First public release, published on npm as `@faunavs/premoney`. The command it installs is still `premoney`.
 
 ### Added
 

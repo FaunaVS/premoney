@@ -61,9 +61,11 @@ Below the table, every method shows its full trail: each factor, its weight, the
 Needs **Node 22.18 or newer**. Nothing else.
 
 ```bash
-npx premoney example > input.json        # a worked example to edit
-npx premoney compute input.json --format md
+npx @faunavs/premoney example > input.json        # a worked example to edit
+npx @faunavs/premoney compute input.json --format md
 ```
+
+To keep the `premoney` command around, install it once with `npm install -g @faunavs/premoney`; the commands below then work without `npx`.
 
 | Command | What it does |
 | --- | --- |
@@ -97,8 +99,12 @@ Then ask: *"What should we raise our pre-seed on?"* The agent asks the questions
 
 ## Use it as a library
 
+```bash
+npm install @faunavs/premoney
+```
+
 ```ts
-import { valuate, formatMarkdown } from "premoney";
+import { valuate, formatMarkdown } from "@faunavs/premoney";
 
 const result = valuate({
   company: { region: "US", stage: "pre-seed", sector: "software", roundSizeUsd: 500_000 },

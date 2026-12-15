@@ -34,8 +34,8 @@ body:
     attributes:
       label: Where
       options:
-        - CLI (npx premoney)
-        - Library (import from "premoney")
+        - CLI (npx @faunavs/premoney)
+        - Library (import from "@faunavs/premoney")
         - Agent skill
         - Run from a checkout
     validations:
