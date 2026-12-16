@@ -7,6 +7,11 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 ### Fixed
 
 - `premoney --help` now shows the `--run` flag on the `example` line and says that `--format` applies to the result printed with `--run`.
+- The VC method no longer prints `$NaN` when an input is missing, and no longer replaces an out of range `expectedFutureDilution` (for example `40`) with 0. It reports the field and does not run.
+- A Berkus score that is not a number no longer crashes the CLI.
+- A negative or non numeric Scorecard ratio is treated as average and noted, so it can no longer produce a negative valuation.
+- Scorecard is floored at zero when the round is larger than the benchmark post-money.
+- A non numeric `anchors.preMoneyAnchorUsd` or `anchors.berkusScale` is reported instead of producing `$NaN`.
 
 ## 0.1.0 (2026-12-15)
 
