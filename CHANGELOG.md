@@ -6,6 +6,8 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ### Fixed
 
+- A missing `company.roundSizeUsd` is now reported as such instead of as a region without benchmarks.
+- `company.region` and `company.stage` are accepted in any casing.
 - `premoney --help` now shows the `--run` flag on the `example` line and says that `--format` applies to the result printed with `--run`.
 
 ## 0.1.0 (2026-12-15)

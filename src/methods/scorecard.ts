@@ -33,7 +33,7 @@ export function scorecard(inputs: ScorecardInputs, anchor: ScorecardAnchor | nul
       basis: [],
       breakdown: {},
       sources,
-      notes: ["No pre-money anchor available for this region and stage. Provide anchors.preMoneyAnchorUsd with its source, or pick a region the benchmarks cover."],
+      notes: ["No pre-money anchor available for this input; the result notes say why. You can also provide anchors.preMoneyAnchorUsd with its source."],
     };
   }
 
