@@ -15,6 +15,23 @@ export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
   const basis: string[] = [];
 
   let multiple: number;
+  const missing: string[] = [];
+  if (!isAmount(inputs.exitYearRevenueUsd)) missing.push("vc.exitYearRevenueUsd");
+  if (!isAmount(inputs.investmentUsd)) missing.push("vc.investmentUsd");
+  if (inputs.exitMultipleOverride !== undefined && !isAmount(inputs.exitMultipleOverride)) missing.push("vc.exitMultipleOverride");
+  const rawDilution = inputs.expectedFutureDilution ?? 0;
+  if (!isAmount(rawDilution) || rawDilution >= 1) missing.push("vc.expectedFutureDilution (a share from 0 to below 1, for example 0.4 for 40 percent)");
+  if (missing.length > 0) {
+    return {
+      method: "vc-method",
+      preMoneyUsd: null,
+      basis: [],
+      breakdown: {},
+      sources,
+      notes: [`The VC method could not run. Missing or invalid: ${missing.join(", ")}.`],
+    };
+  }
+
   if (inputs.exitMultipleOverride !== undefined) {
     multiple = inputs.exitMultipleOverride;
     basis.push(`Exit multiple supplied directly: ${multiple.toFixed(2)}x revenue.`);
@@ -37,7 +54,7 @@ export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
 
   if (!(inputs.targetMultiple > 0)) notes.push("targetMultiple must be positive; using 20x.");
   const target = inputs.targetMultiple > 0 ? inputs.targetMultiple : 20;
-  const dilution = clampDilution(inputs.expectedFutureDilution ?? 0, notes);
+  const dilution = rawDilution;
 
   const exitValue = inputs.exitYearRevenueUsd * multiple;
   const postMoneyUndiluted = exitValue / target;
@@ -66,10 +83,6 @@ export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
   };
 }
 
-function clampDilution(value: number, notes: string[]): number {
-  if (value < 0 || value >= 1 || Number.isNaN(value)) {
-    notes.push(`expectedFutureDilution ${value} is outside 0 to 0.99; using 0.`);
-    return 0;
-  }
-  return value;
+function isAmount(value: number): boolean {
+  return Number.isFinite(value) && value >= 0;
 }

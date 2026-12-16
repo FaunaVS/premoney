@@ -48,15 +48,16 @@ export function scorecard(inputs: ScorecardInputs, anchor: ScorecardAnchor | nul
     breakdown[key] = Math.round(contribution * anchor.preMoneyUsd);
     basis.push(`${label}: weight ${(weight * 100).toFixed(0)}% x ratio ${ratio.toFixed(2)} = ${contribution.toFixed(3)}.`);
   }
-  const preMoney = Math.round(anchor.preMoneyUsd * factor);
+  const preMoney = Math.max(0, Math.round(anchor.preMoneyUsd * factor));
+  if (anchor.preMoneyUsd < 0) notes.push("The anchor is below zero, which means the round is larger than the benchmark post-money; floored at zero.");
   basis.push(`Weighted factor ${factor.toFixed(3)} x anchor ${fmt(anchor.preMoneyUsd)} = ${fmt(preMoney)}.`);
 
   return { method: "scorecard", preMoneyUsd: preMoney, basis, breakdown, sources: [anchor.source, ...sources], notes };
 }
 
 function sane(value: number, key: string, notes: string[]): number {
-  if (value === undefined || Number.isNaN(value)) {
-    notes.push(`Scorecard factor "${key}" missing, treated as average (1.0).`);
+  if (!Number.isFinite(value) || value < 0) {
+    notes.push(`Scorecard factor "${key}" missing or not a number of 0 or more, treated as average (1.0).`);
     return 1;
   }
   if (value < 0.25 || value > 2) {
