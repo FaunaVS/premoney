@@ -26,6 +26,15 @@ export function valuate(input: ValuationInput): ValuationResult {
   const company = { ...input.company };
   if (typeof company.region === "string") company.region = company.region.trim().toUpperCase() as typeof company.region;
   if (typeof company.stage === "string") company.stage = company.stage.trim().toLowerCase() as typeof company.stage;
+  // A round size that is not a positive number cannot pick a benchmark band; say so instead of blaming the region.
+  if (company.roundSizeUsd !== undefined) {
+    const round = Number(company.roundSizeUsd);
+    if (Number.isFinite(round) && round > 0) company.roundSizeUsd = round;
+    else {
+      notes.push(`company.roundSizeUsd ${JSON.stringify(company.roundSizeUsd)} is not a positive number, so it was ignored.`);
+      delete company.roundSizeUsd;
+    }
+  }
 
   let anchor: ScorecardAnchor | null = null;
   const supplied = input.anchors?.preMoneyAnchorUsd;

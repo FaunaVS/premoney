@@ -4,6 +4,10 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Fixed
+
+- A negative or non numeric `company.roundSizeUsd` is reported as such instead of as a region without benchmarks. A numeric string such as `"500000"` is read as a number.
+
 ## 0.1.1 (2026-12-21)
 
 Input validation and clearer messages. Thanks to [@MustafaKemal0146](https://github.com/MustafaKemal0146) for #6, #7 and #8, the first outside contributions.
