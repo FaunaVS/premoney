@@ -4,6 +4,15 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Fixed
+
+- The Scorecard note on unusual ratios now fires outside 0.5 to 1.5, the range its own message and the agent skill name. It used to fire only outside 0.25 to 2, so a ratio of 1.8 passed without comment. Only the notes change, never the number.
+- `--format` with an unknown value, or with no value, is reported and exits with code 2 instead of printing JSON silently.
+
+### Changed
+
+- The README roadmap marks input validation as done in 0.1.1.
+
 ## 0.1.1 (2026-12-21)
 
 Input validation and clearer messages. Thanks to [@MustafaKemal0146](https://github.com/MustafaKemal0146) for #6, #7 and #8, the first outside contributions.
