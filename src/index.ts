@@ -1,5 +1,5 @@
 import type { ValuationInput, ValuationResult, MethodResult } from "./types.ts";
-import { resolveAnchor } from "./benchmarks.ts";
+import { anchorRows, resolveAnchor } from "./benchmarks.ts";
 import { berkus } from "./methods/berkus.ts";
 import { scorecard, type ScorecardAnchor } from "./methods/scorecard.ts";
 import { riskFactorSummation } from "./methods/riskFactor.ts";
@@ -22,7 +22,10 @@ export { exampleInput } from "./example.ts";
  */
 export function valuate(input: ValuationInput): ValuationResult {
   const notes: string[] = [];
-  const { company } = input;
+  // Region and stage are matched exactly against the benchmarks, so accept any casing.
+  const company = { ...input.company };
+  if (typeof company.region === "string") company.region = company.region.trim().toUpperCase() as typeof company.region;
+  if (typeof company.stage === "string") company.stage = company.stage.trim().toLowerCase() as typeof company.stage;
 
   let anchor: ScorecardAnchor | null = null;
   const supplied = input.anchors?.preMoneyAnchorUsd;
@@ -41,6 +44,8 @@ export function valuate(input: ValuationInput): ValuationResult {
     if (resolved) {
       anchor = resolved;
       if (company.region !== "US") notes.push(`Anchor for ${company.region} comes from the bundled benchmarks; check benchmarks/premoney-anchors.json for its provenance.`);
+    } else if (company.roundSizeUsd === undefined && anchorRows().some((r) => r.region === company.region && r.stage === company.stage)) {
+      notes.push(`The ${company.region} ${company.stage} benchmarks depend on the round size. Give company.roundSizeUsd, or pass anchors.preMoneyAnchorUsd with anchorSource.`);
     } else {
       notes.push(`The bundled benchmarks carry no pre-money anchor for region ${company.region} at ${company.stage}. Scorecard and risk factor summation need one: pass anchors.preMoneyAnchorUsd with anchorSource, taken from term sheets or a local ecosystem report.`);
     }
