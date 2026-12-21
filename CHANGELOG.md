@@ -4,6 +4,10 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Fixed
+
+- When the median is zero, triangulation no longer reports high confidence and a consistent story. Two methods at $0 and one at $5M used to read as agreement; the result is now low confidence with a null spread, and an all-zero result says why.
+
 ## 0.1.1 (2026-12-21)
 
 Input validation and clearer messages. Thanks to [@MustafaKemal0146](https://github.com/MustafaKemal0146) for #6, #7 and #8, the first outside contributions.
