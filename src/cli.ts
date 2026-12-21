@@ -41,12 +41,23 @@ function main(argv: string[]): number {
       console.error("compute needs an input file, or - for stdin.");
       return 2;
     }
-    const raw = file === "-" ? readFileSync(0, "utf8") : readFileSync(file, "utf8");
+    let raw: string;
+    try {
+      raw = file === "-" ? readFileSync(0, "utf8") : readFileSync(file, "utf8");
+    } catch (e) {
+      const reason = (e as NodeJS.ErrnoException).code === "ENOENT" ? "no such file" : (e as Error).message;
+      console.error(`Cannot read ${file === "-" ? "stdin" : `"${file}"`}: ${reason}.`);
+      return 2;
+    }
     let input: ValuationInput;
     try {
       input = JSON.parse(raw) as ValuationInput;
     } catch (e) {
       console.error(`Input is not valid JSON: ${(e as Error).message}`);
+      return 2;
+    }
+    if (input === null || typeof input !== "object" || Array.isArray(input)) {
+      console.error("Input must be a JSON object with a company block. Run \"premoney example\" for the shape.");
       return 2;
     }
     if (!input.company?.region || !input.company?.stage || !input.company?.sector) {
