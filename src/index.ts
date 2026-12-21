@@ -25,11 +25,14 @@ export function valuate(input: ValuationInput): ValuationResult {
   const { company } = input;
 
   let anchor: ScorecardAnchor | null = null;
-  if (input.anchors?.preMoneyAnchorUsd !== undefined) {
+  const supplied = input.anchors?.preMoneyAnchorUsd;
+  if (supplied !== undefined && !(Number.isFinite(Number(supplied)) && Number(supplied) > 0)) {
+    notes.push(`anchors.preMoneyAnchorUsd ${JSON.stringify(supplied)} is not a positive number, so the anchor based methods cannot run.`);
+  } else if (input.anchors?.preMoneyAnchorUsd !== undefined) {
     const source = input.anchors.anchorSource?.trim();
     if (!source) notes.push("An anchor was supplied without anchorSource. Record where the number came from; a valuation is only as good as its anchor.");
     anchor = {
-      preMoneyUsd: input.anchors.preMoneyAnchorUsd,
+      preMoneyUsd: Number(input.anchors.preMoneyAnchorUsd),
       basis: [`Pre-money anchor supplied by the user: ${fmtUsd(input.anchors.preMoneyAnchorUsd)} (${source || "source not given"}).`],
       source: { label: source || "User supplied anchor, source not given", asOf: "user supplied" },
     };

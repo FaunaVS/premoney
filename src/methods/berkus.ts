@@ -18,12 +18,14 @@ export const BERKUS_FACTORS: Array<{ key: keyof BerkusInputs; label: string }> =
  * the cap; the result records when it is used.
  */
 export function berkus(inputs: BerkusInputs, anchors: Anchors = {}): MethodResult {
-  const scale = anchors.berkusScale ?? 1;
+  const requested = anchors.berkusScale ?? 1;
+  const scale = Number.isFinite(requested) && requested >= 0 ? requested : 1;
   const cap = BERKUS_MAX_PER_FACTOR_USD * scale;
   const breakdown: Record<string, number> = {};
   const basis: string[] = [];
   const notes: string[] = [];
   let total = 0;
+  if (scale !== requested) notes.push(`anchors.berkusScale ${JSON.stringify(requested)} is not a number of 0 or more; using 1.`);
 
   for (const { key, label } of BERKUS_FACTORS) {
     const score = clamp01(inputs[key], key, notes);
@@ -46,8 +48,8 @@ export function berkus(inputs: BerkusInputs, anchors: Anchors = {}): MethodResul
 }
 
 function clamp01(value: number, key: string, notes: string[]): number {
-  if (Number.isNaN(value) || value === undefined) {
-    notes.push(`Berkus factor "${key}" missing, treated as 0.`);
+  if (!Number.isFinite(value)) {
+    notes.push(`Berkus factor "${key}" missing or not a number, treated as 0.`);
     return 0;
   }
   if (value < 0 || value > 1) {
