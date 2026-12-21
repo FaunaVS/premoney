@@ -124,12 +124,14 @@ Every method can be called on its own too: `berkus`, `scorecard`, `riskFactorSum
 
 Only `company` is required. Each method runs when its block is present and is skipped otherwise, so you can start with one method and add the rest later.
 
+A value of the wrong type or out of range is never used silently. It is replaced by a neutral value, or the method does not run, and the result notes say which field it was.
+
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `company.region` | `"US" \| "EU" \| "TR" \| "OTHER"` | Picks the benchmark anchor. Regions without a row need `anchors.preMoneyAnchorUsd`. |
-| `company.stage` | `"pre-seed" \| "seed"` | Picks the benchmark anchor. |
+| `company.region` | `"US" \| "EU" \| "TR" \| "OTHER"` | Picks the benchmark anchor. Any casing works, so `"us"` is read as `"US"`. Regions without a row need `anchors.preMoneyAnchorUsd`. |
+| `company.stage` | `"pre-seed" \| "seed"` | Picks the benchmark anchor. Any casing works. |
 | `company.sector` | string | Key into `benchmarks/exit-multiples.json`, for example `software` or `fintech`. `premoney benchmarks` lists them. |
-| `company.roundSizeUsd` | number | Size of the round. Selects the round-size band and converts post-money to pre-money. |
+| `company.roundSizeUsd` | number | Size of the round. Selects the round-size band and converts post-money to pre-money. The US pre-seed benchmarks need it; without it the result says so. |
 | `company.name` | string | Optional, used in the Markdown title. |
 | `anchors.preMoneyAnchorUsd` | number | Average pre-money of comparable companies. Overrides the benchmark. |
 | `anchors.anchorSource` | string | Where that number came from. Required with the anchor, and printed in the result. |
@@ -137,10 +139,10 @@ Only `company` is required. Each method runs when its block is present and is sk
 | `berkus.*` | 5 numbers, 0 to 1 | `soundIdea`, `prototype`, `qualityTeam`, `strategicRelationships`, `productRollout`. |
 | `scorecard.*` | 7 ratios | `team`, `market`, `product`, `competition`, `salesMarketing`, `additionalInvestment`, `other`. `1` is an average peer, `1.25` is 25 percent stronger. |
 | `riskFactor.*` | 12 ratings, -2 to +2 | `management`, `stage`, `legislation`, `manufacturing`, `sales`, `funding`, `competition`, `technology`, `litigation`, `international`, `reputation`, `exit`. +2 means the risk is far below average. |
-| `vc.exitYearRevenueUsd` | number | Projected revenue in the exit year, year five by convention. |
+| `vc.exitYearRevenueUsd` | number | Projected revenue in the exit year, year five by convention. Required when `vc` is present. |
 | `vc.targetMultiple` | number | Return the investor targets. 10 to 30 is typical at pre-seed. |
-| `vc.investmentUsd` | number | Money coming in this round. |
-| `vc.expectedFutureDilution` | number, 0 to 1 | Share given away in later rounds before exit. Default 0. |
+| `vc.investmentUsd` | number | Money coming in this round. Required when `vc` is present. |
+| `vc.expectedFutureDilution` | number, 0 to below 1 | Share given away in later rounds before exit, as a fraction: `0.4` is 40 percent. Default 0. A value outside the range stops the VC method rather than being replaced. |
 | `vc.exitMultipleOverride` | number | Replaces the sector EV/Sales multiple from the benchmark file. |
 
 The full types, with comments, are in [`src/types.ts`](src/types.ts).

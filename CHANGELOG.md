@@ -4,6 +4,10 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+## 0.1.1 (2026-12-21)
+
+Input validation and clearer messages. Thanks to [@MustafaKemal0146](https://github.com/MustafaKemal0146) for #6, #7 and #8, the first outside contributions.
+
 ### Fixed
 
 - A missing `company.roundSizeUsd` is now reported as such instead of as a region without benchmarks.
@@ -14,6 +18,11 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 - A negative or non numeric Scorecard ratio is treated as average and noted, so it can no longer produce a negative valuation.
 - Scorecard is floored at zero when the round is larger than the benchmark post-money.
 - A non numeric `anchors.preMoneyAnchorUsd` or `anchors.berkusScale` is reported instead of producing `$NaN`.
+
+### Changed
+
+- The build sets `rootDir`, so it also works with TypeScript 7. The published files are unchanged.
+- The README input reference describes the new validation, the accepted casing for `company.region` and `company.stage`, and the range of `vc.expectedFutureDilution`.
 
 ## 0.1.0 (2026-12-15)
 
