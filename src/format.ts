@@ -25,6 +25,11 @@ export function formatMarkdown(result: ValuationResult): string {
   }
   lines.push("");
   lines.push(triangulation.explanation);
+  if (result.ownership) {
+    const o = result.ownership;
+    lines.push("");
+    lines.push(`Raising ${fmt(o.roundSizeUsd)} at this range gives the investors ${pct(o.investorShareAtHigh)} to ${pct(o.investorShareAtLow)} of the company, ${pct(o.investorShareAtMedian)} at the median. ${o.basis}`);
+  }
   lines.push("");
   lines.push("| Method | Pre-money | Status |");
   lines.push("| --- | --- | --- |");
@@ -48,4 +53,8 @@ export function formatMarkdown(result: ValuationResult): string {
   for (const n of result.notes) lines.push(`- ${n}`);
   lines.push("");
   return lines.join("\n");
+}
+
+function pct(share: number): string {
+  return `${(share * 100).toFixed(1)}%`;
 }

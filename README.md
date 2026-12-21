@@ -162,6 +162,8 @@ premoney reports the spread rather than hiding it:
 
 When the methods disagree, the explanation names the outlier and says which input to question first.
 
+When `company.roundSizeUsd` is given, the result also says what the round costs: the share of the company the investors get at the low, median and high pre-money (`ownership` in the JSON). It uses round / (pre-money + round) and leaves out option pool top-ups, pro rata rights and later rounds.
+
 ## The methods
 
 **Berkus** (Dave Berkus). Up to 500k USD for each of five de-risking milestones: sound idea, prototype, quality team, strategic relationships, product rollout. Caps at 2.5M. Scores run 0 to 1. `anchors.berkusScale` shrinks the cap for markets where rounds are smaller; the output says when it is used.
