@@ -66,7 +66,7 @@ export interface RiskFactorInputs {
 export interface VcMethodInputs {
   /** Projected revenue in the exit year, USD. Year five is the usual convention. */
   exitYearRevenueUsd: number;
-  /** Return the investor targets on this round. 10 to 30 is typical at pre-seed. */
+  /** Return the investor targets on this round, 1 or more. 10 to 30 is typical at pre-seed. Never defaulted. */
   targetMultiple: number;
   /** Money coming in this round, USD. */
   investmentUsd: number;

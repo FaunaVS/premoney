@@ -4,6 +4,12 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Fixed
+
+- The VC method no longer assumes a 20x target multiple when `vc.targetMultiple` is missing or not a number, and no longer accepts a target below 1x. It names the field and does not run, like the other VC inputs.
+- `vc.exitMultipleOverride` of 0 is reported as invalid instead of producing a zero valuation with a note blaming the revenue plan.
+- Calling `valuate` from the library with a `vc` block but no `company.sector` no longer throws. The VC method names the missing field.
+
 ## 0.1.1 (2026-12-21)
 
 Input validation and clearer messages. Thanks to [@MustafaKemal0146](https://github.com/MustafaKemal0146) for #6, #7 and #8, the first outside contributions.

@@ -7,7 +7,7 @@ import { fmt, resolveExitMultiple } from "../benchmarks.ts";
  * today = exit value / target multiple, thinned by the dilution expected before
  * exit; pre-money = post-money minus this round.
  */
-export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
+export function vcMethod(inputs: VcMethodInputs, sector: string | undefined): MethodResult {
   const sources: Source[] = [
     { label: "William Sahlman, The Venture Capital Method, HBS note 9-288-006", asOf: "1987" },
   ];
@@ -18,7 +18,9 @@ export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
   const missing: string[] = [];
   if (!isAmount(inputs.exitYearRevenueUsd)) missing.push("vc.exitYearRevenueUsd");
   if (!isAmount(inputs.investmentUsd)) missing.push("vc.investmentUsd");
-  if (inputs.exitMultipleOverride !== undefined && !isAmount(inputs.exitMultipleOverride)) missing.push("vc.exitMultipleOverride");
+  if (!(Number.isFinite(inputs.targetMultiple) && inputs.targetMultiple >= 1)) missing.push("vc.targetMultiple (the return the investor targets, 1 or more; 10 to 30 is typical at pre-seed)");
+  if (inputs.exitMultipleOverride !== undefined && !(isAmount(inputs.exitMultipleOverride) && inputs.exitMultipleOverride > 0)) missing.push("vc.exitMultipleOverride (a positive EV/Sales multiple)");
+  if (inputs.exitMultipleOverride === undefined && typeof sector !== "string") missing.push("company.sector (needed to look up the exit multiple, or pass vc.exitMultipleOverride)");
   const rawDilution = inputs.expectedFutureDilution ?? 0;
   if (!isAmount(rawDilution) || rawDilution >= 1) missing.push("vc.expectedFutureDilution (a share from 0 to below 1, for example 0.4 for 40 percent)");
   if (missing.length > 0) {
@@ -36,7 +38,7 @@ export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
     multiple = inputs.exitMultipleOverride;
     basis.push(`Exit multiple supplied directly: ${multiple.toFixed(2)}x revenue.`);
   } else {
-    const row = resolveExitMultiple(sector);
+    const row = resolveExitMultiple(sector!);
     if (!row) {
       return {
         method: "vc-method",
@@ -52,8 +54,7 @@ export function vcMethod(inputs: VcMethodInputs, sector: string): MethodResult {
     basis.push(`Sector "${row.label}" trades at ${multiple.toFixed(2)}x EV/Sales (${row.source}, ${row.asOf}). Public multiples overstate what a private buyer pays; treat this as the optimistic end.`);
   }
 
-  if (!(inputs.targetMultiple > 0)) notes.push("targetMultiple must be positive; using 20x.");
-  const target = inputs.targetMultiple > 0 ? inputs.targetMultiple : 20;
+  const target = inputs.targetMultiple;
   const dilution = rawDilution;
 
   const exitValue = inputs.exitYearRevenueUsd * multiple;
