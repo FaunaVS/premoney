@@ -18,3 +18,24 @@ test("region and stage casing does not hide the benchmarks", () => {
   assert.ok(r.methods.find((m) => m.method === "scorecard")!.preMoneyUsd! > 0);
   assert.equal(r.company.region, "US");
 });
+
+test("an invalid round size is named as the reason, not the region", () => {
+  for (const bad of [-5, "abc", 0]) {
+    const input = exampleInput();
+    input.company.roundSizeUsd = bad as number;
+    const r = valuate(input);
+    const notes = r.notes.join(" ");
+    assert.match(notes, /company\.roundSizeUsd .* is not a positive number/, `value ${JSON.stringify(bad)}`);
+    assert.doesNotMatch(notes, /carry no pre-money anchor/, `value ${JSON.stringify(bad)}`);
+    assert.equal(r.methods.find((m) => m.method === "scorecard")!.preMoneyUsd, null);
+  }
+});
+
+test("a numeric string round size is read as a number", () => {
+  const input = exampleInput();
+  const expected = valuate(input).methods.find((m) => m.method === "scorecard")!.preMoneyUsd;
+  input.company.roundSizeUsd = "500000" as unknown as number;
+  const r = valuate(input);
+  assert.equal(r.company.roundSizeUsd, 500000);
+  assert.equal(r.methods.find((m) => m.method === "scorecard")!.preMoneyUsd, expected);
+});

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const CLI = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
@@ -26,4 +26,25 @@ test("example prints an input that compute accepts", () => {
 
 test("example --run --format md prints the Markdown report", () => {
   assert.match(run("example", "--run", "--format", "md"), /^# Pre-money valuation:/);
+});
+
+function fail(input: string | undefined, ...args: string[]): { status: number | null; stderr: string } {
+  const r = spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8", input });
+  return { status: r.status, stderr: r.stderr };
+}
+
+test("compute on a missing file prints one line and exits 2", () => {
+  const r = fail(undefined, "compute", "does-not-exist.json");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Cannot read "does-not-exist\.json": no such file/);
+  assert.doesNotMatch(r.stderr, /at main|node:fs/);
+});
+
+test("compute on input that is not an object prints one line and exits 2", () => {
+  for (const input of ["null", "42", "[]"]) {
+    const r = fail(input, "compute", "-");
+    assert.equal(r.status, 2, `input ${input}`);
+    assert.match(r.stderr, /must be a JSON object/, `input ${input}`);
+    assert.doesNotMatch(r.stderr, /TypeError/, `input ${input}`);
+  }
 });

@@ -6,6 +6,8 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ### Fixed
 
+- `premoney compute` with a file that does not exist, or with input that is `null`, a number or an array, now prints one line and exits with code 2 instead of a Node stack trace.
+- A negative or non numeric `company.roundSizeUsd` is reported as such instead of as a region without benchmarks. A numeric string such as `"500000"` is read as a number.
 - When the median is zero, triangulation no longer reports high confidence and a consistent story. Two methods at $0 and one at $5M used to read as agreement; the result is now low confidence with a null spread, and an all-zero result says why.
 
 ## 0.1.1 (2026-12-21)
