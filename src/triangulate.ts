@@ -17,10 +17,12 @@ export function triangulate(methods: MethodResult[]): Triangulation {
   const median = medianOf(values);
   const low = values[0]!;
   const high = values[values.length - 1]!;
-  const spread = median > 0 ? (high - low) / median : 0;
+  // With a median of zero, deviations relative to it are undefined: there is no
+  // agreement to measure, so the result cannot be more than low confidence.
+  const spread = median > 0 ? (high - low) / median : null;
 
   let confidence: Confidence;
-  const maxDeviation = median > 0 ? Math.max(...values.map((v) => Math.abs(v - median) / median)) : 0;
+  const maxDeviation = median > 0 ? Math.max(...values.map((v) => Math.abs(v - median) / median)) : Infinity;
   if (usable.length === 1) confidence = "low";
   else if (maxDeviation <= 0.2) confidence = "high";
   else if (maxDeviation <= 0.5) confidence = "medium";
@@ -29,6 +31,7 @@ export function triangulate(methods: MethodResult[]): Triangulation {
   const parts: string[] = [];
   parts.push(`${usable.length} of ${methods.length} methods produced a number. Median ${fmt(median)}, range ${fmt(low)} to ${fmt(high)}.`);
   if (usable.length === 1) parts.push("One method alone is a data point, not a triangulation.");
+  else if (high === 0) parts.push("Every method came out at zero, which usually means the round is larger than the anchor or the revenue plan supports. Check the method notes before reading anything into the range.");
   else if (confidence === "high") parts.push("All methods sit within 20 percent of the median. The inputs tell a consistent story; this range is a defensible opening position.");
   else if (confidence === "medium") parts.push("Methods sit within 50 percent of the median. Usable, but check which assumption separates the high and low ends before quoting a number.");
   else {
@@ -36,7 +39,7 @@ export function triangulate(methods: MethodResult[]): Triangulation {
     const lo = usable.find((m) => m.preMoneyUsd === low)!;
     parts.push(`Wide disagreement: ${hi.method} at ${fmt(high)} against ${lo.method} at ${fmt(low)}. ${diagnose(hi.method, lo.method)}`);
   }
-  return { medianUsd: Math.round(median), lowUsd: low, highUsd: high, spread: round3(spread), confidence, methodsUsed, explanation: parts.join(" ") };
+  return { medianUsd: Math.round(median), lowUsd: low, highUsd: high, spread: spread === null ? null : round3(spread), confidence, methodsUsed, explanation: parts.join(" ") };
 }
 
 function diagnose(highMethod: string, lowMethod: string): string {

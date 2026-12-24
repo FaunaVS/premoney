@@ -50,3 +50,14 @@ test("a non numeric anchor or berkus scale is reported instead of producing NaN"
   assert.equal(r.methods.find((m) => m.method === "scorecard")!.preMoneyUsd, null);
   assert.match(r.notes.join(" "), /preMoneyAnchorUsd/);
 });
+
+test("a scorecard ratio outside 0.5 to 1.5 gets a note, the number is unchanged", () => {
+  const input = exampleInput();
+  input.scorecard!.team = 1.8;
+  input.scorecard!.market = 0.3;
+  const sc = valuate(input).methods.find((m) => m.method === "scorecard")!;
+  assert.equal(sc.notes.filter((n) => /outside 0\.5 to 1\.5/.test(n)).length, 2);
+  const inRange = exampleInput();
+  const inRangeNotes = valuate(inRange).methods.find((m) => m.method === "scorecard")!.notes;
+  assert.equal(inRangeNotes.length, 0);
+});

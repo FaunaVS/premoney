@@ -205,7 +205,7 @@ Items marked **help wanted** are good places to start; open an issue to say you 
 - [ ] Türkiye benchmark row, curated by Fauna from anonymised deal flow, with its method written down
 - [ ] EU rows from Carta Europe or Dealroom (**help wanted**)
 - [ ] Rows for other markets with a public, dated source (**help wanted**)
-- [ ] Input validation with clear errors for out-of-range scores (**help wanted**)
+- [x] Input validation with clear errors for out-of-range scores (0.1.1)
 - [ ] MCP server wrapping the engine
 - [ ] A one page web interface, Turkish and English
 - [ ] Cofounder and studio equity split module, sharing the interview

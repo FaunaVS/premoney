@@ -60,7 +60,7 @@ function sane(value: number, key: string, notes: string[]): number {
     notes.push(`Scorecard factor "${key}" missing or not a number of 0 or more, treated as average (1.0).`);
     return 1;
   }
-  if (value < 0.25 || value > 2) {
+  if (value < 0.5 || value > 1.5) {
     notes.push(`Scorecard factor "${key}" was ${value}; ratios outside 0.5 to 1.5 are rare in practice. Kept as given.`);
   }
   return value;
