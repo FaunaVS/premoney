@@ -73,6 +73,7 @@ To keep the `premoney` command around, install it once with `npm install -g @fau
 | `premoney example` | Print a complete example input to start from. |
 | `premoney example --run [--format json\|md]` | Print the example's result instead. |
 | `premoney benchmarks` | List every benchmark row the engine knows, with source and date. |
+| `premoney --version` | Print the version. |
 
 `--format json` (the default) returns the full breakdown: per-factor contributions, intermediate figures, sources and notes.
 
