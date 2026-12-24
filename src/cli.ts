@@ -12,26 +12,47 @@ Usage:
   premoney compute <input.json | -> [--format json|md]   Run the methods on an input file (or stdin with -)
   premoney example [--run] [--format json|md]            Print a worked example input; with --run, print its result instead
   premoney benchmarks                                    List the bundled benchmark rows and their sources
+  premoney --version                                     Print the version
 
 With "example", --format applies with --run; the example input itself is always JSON.
 Input shape: see README.md or run "premoney example".`;
 
 const FORMATS = ["json", "md", "markdown"];
 
+interface Command {
+  options: string[];
+  files: number;
+}
+
+const COMMANDS: Record<string, Command> = {
+  compute: { options: ["--format"], files: 1 },
+  example: { options: ["--run", "--format"], files: 0 },
+  benchmarks: { options: [], files: 0 },
+};
+
 function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const requested = flag(rest, "--format");
-  if (rest.includes("--format") && (requested === undefined || !FORMATS.includes(requested))) {
-    console.error(`--format needs one of ${FORMATS.join(", ")}${requested === undefined ? "" : `, not "${requested}"`}.`);
-    return 2;
-  }
-  const format = requested ?? "json";
-  if (!cmd || cmd === "--help" || cmd === "-h") {
+  if (!cmd || argv.includes("--help") || argv.includes("-h")) {
     console.log(USAGE);
     return 0;
   }
+  if (cmd === "--version" || cmd === "-v") {
+    console.log(version());
+    return 0;
+  }
+  const allowed = COMMANDS[cmd];
+  if (!allowed) {
+    console.error(`Unknown command "${cmd}".\n\n${USAGE}`);
+    return 2;
+  }
+  const parsed = parseArgs(rest, allowed);
+  if (typeof parsed === "string") {
+    console.error(parsed);
+    return 2;
+  }
+  const { format, run, files } = parsed;
   if (cmd === "example") {
-    if (rest.includes("--run")) return emit(valuate(exampleInput()), format);
+    if (run) return emit(valuate(exampleInput()), format);
     console.log(JSON.stringify(exampleInput(), null, 2));
     return 0;
   }
@@ -43,8 +64,8 @@ function main(argv: string[]): number {
     return 0;
   }
   if (cmd === "compute") {
-    const file = rest.find((a) => !a.startsWith("--") && a !== format);
-    if (!file) {
+    const [file] = files;
+    if (file === undefined) {
       console.error("compute needs an input file, or - for stdin.");
       return 2;
     }
@@ -58,7 +79,8 @@ function main(argv: string[]): number {
     }
     let input: ValuationInput;
     try {
-      input = JSON.parse(raw) as ValuationInput;
+      // Windows editors and PowerShell often save JSON with a byte order mark.
+      input = JSON.parse(raw.replace(/^\uFEFF/, "")) as ValuationInput;
     } catch (e) {
       console.error(`Input is not valid JSON: ${(e as Error).message}`);
       return 2;
@@ -73,7 +95,6 @@ function main(argv: string[]): number {
     }
     return emit(valuate(input), format);
   }
-  console.error(`Unknown command "${cmd}".\n\n${USAGE}`);
   return 2;
 }
 
@@ -83,9 +104,41 @@ function emit(result: ReturnType<typeof valuate>, format: string): number {
   return 0;
 }
 
-function flag(args: string[], name: string): string | undefined {
-  const i = args.indexOf(name);
-  return i >= 0 ? args[i + 1] : undefined;
+interface Args {
+  format: string;
+  run: boolean;
+  files: string[];
+}
+
+/** Reads the options a command accepts. Returns the message to print when something is not understood. */
+function parseArgs(args: string[], allowed: Command): Args | string {
+  const parsed: Args = { format: "json", run: false, files: [] };
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i]!;
+    const eq = arg.indexOf("=");
+    const name = arg.startsWith("--") && eq > 0 ? arg.slice(0, eq) : arg;
+    if (name === "--format" && allowed.options.includes(name)) {
+      const value = name === arg ? args[++i] : arg.slice(eq + 1);
+      if (value === undefined || !FORMATS.includes(value)) {
+        return `--format needs one of ${FORMATS.join(", ")}${value ? `, not "${value}"` : ""}.`;
+      }
+      parsed.format = value;
+    } else if (arg === "--run" && allowed.options.includes(arg)) {
+      parsed.run = true;
+    } else if (arg.startsWith("-") && arg !== "-") {
+      return `Unknown option "${arg}". Run "premoney --help" for the options.`;
+    } else if (parsed.files.length < allowed.files) {
+      parsed.files.push(arg);
+    } else {
+      return `Unexpected argument "${arg}".`;
+    }
+  }
+  return parsed;
+}
+
+/** package.json sits one level above both src/ and dist/. */
+function version(): string {
+  return (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }).version;
 }
 
 process.exitCode = main(process.argv.slice(2));
