@@ -6,6 +6,7 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ### Fixed
 
+- `premoney compute` with a file that does not exist, or with input that is `null`, a number or an array, now prints one line and exits with code 2 instead of a Node stack trace.
 - A negative or non numeric `company.roundSizeUsd` is reported as such instead of as a region without benchmarks. A numeric string such as `"500000"` is read as a number.
 
 ## 0.1.1 (2026-12-21)
