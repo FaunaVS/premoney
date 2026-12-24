@@ -122,7 +122,7 @@ Every method can be called on its own too: `berkus`, `scorecard`, `riskFactorSum
 
 ## Input reference
 
-Only `company` is required. Each method runs when its block is present and is skipped otherwise, so you can start with one method and add the rest later.
+Only `company` is required, with `region`, `stage` and `sector`. Each method runs when its block is present and is skipped otherwise, so you can start with one method and add the rest later.
 
 A value of the wrong type or out of range is never used silently. It is replaced by a neutral value, or the method does not run, and the result notes say which field it was.
 
@@ -140,10 +140,10 @@ A value of the wrong type or out of range is never used silently. It is replaced
 | `scorecard.*` | 7 ratios | `team`, `market`, `product`, `competition`, `salesMarketing`, `additionalInvestment`, `other`. `1` is an average peer, `1.25` is 25 percent stronger. |
 | `riskFactor.*` | 12 ratings, -2 to +2 | `management`, `stage`, `legislation`, `manufacturing`, `sales`, `funding`, `competition`, `technology`, `litigation`, `international`, `reputation`, `exit`. +2 means the risk is far below average. |
 | `vc.exitYearRevenueUsd` | number | Projected revenue in the exit year, year five by convention. Required when `vc` is present. |
-| `vc.targetMultiple` | number | Return the investor targets. 10 to 30 is typical at pre-seed. |
+| `vc.targetMultiple` | number | Return the investor targets, 1 or more. 10 to 30 is typical at pre-seed. Required when `vc` is present; a missing or smaller value stops the VC method rather than being replaced. |
 | `vc.investmentUsd` | number | Money coming in this round. Required when `vc` is present. |
 | `vc.expectedFutureDilution` | number, 0 to below 1 | Share given away in later rounds before exit, as a fraction: `0.4` is 40 percent. Default 0. A value outside the range stops the VC method rather than being replaced. |
-| `vc.exitMultipleOverride` | number | Replaces the sector EV/Sales multiple from the benchmark file. |
+| `vc.exitMultipleOverride` | number | Replaces the sector EV/Sales multiple from the benchmark file. Must be above 0. |
 
 The full types, with comments, are in [`src/types.ts`](src/types.ts).
 
