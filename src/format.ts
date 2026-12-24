@@ -1,4 +1,4 @@
-import type { ValuationResult } from "./types.ts";
+import type { Ownership, ValuationResult } from "./types.ts";
 import { fmt } from "./benchmarks.ts";
 
 const METHOD_LABEL: Record<string, string> = {
@@ -25,6 +25,11 @@ export function formatMarkdown(result: ValuationResult): string {
   }
   lines.push("");
   lines.push(triangulation.explanation);
+  if (result.ownership) {
+    const o = result.ownership;
+    lines.push("");
+    lines.push(`${ownershipSentence(o)} ${o.basis}`);
+  }
   lines.push("");
   lines.push("| Method | Pre-money | Status |");
   lines.push("| --- | --- | --- |");
@@ -48,4 +53,18 @@ export function formatMarkdown(result: ValuationResult): string {
   for (const n of result.notes) lines.push(`- ${n}`);
   lines.push("");
   return lines.join("\n");
+}
+
+function ownershipSentence(o: Ownership): string {
+  const raising = `Raising ${fmt(o.roundSizeUsd)}`;
+  const { investorShareAtLow: low, investorShareAtMedian: median, investorShareAtHigh: high } = o;
+  if (low !== null && median !== null && high !== null) {
+    return `${raising} at this range gives the investors ${pct(high)} to ${pct(low)} of the company, ${pct(median)} at the median.`;
+  }
+  const known = [high === null ? null : `${pct(high)} at the high end`, median === null ? null : `${pct(median)} at the median`].filter(Boolean).join(" and ");
+  return `${raising} gives the investors this share of the company: ${known}. No share is given where the pre-money is $0: check the notes on the method that came out at zero.`;
+}
+
+function pct(share: number): string {
+  return `${(share * 100).toFixed(1)}%`;
 }
