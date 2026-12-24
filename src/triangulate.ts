@@ -28,10 +28,22 @@ export function triangulate(methods: MethodResult[]): Triangulation {
   else if (maxDeviation <= 0.5) confidence = "medium";
   else confidence = "low";
 
+  // Agreement is only strong evidence when it comes from answers that were given, from more than one starting point.
+  const reservations: string[] = [];
+  if (confidence === "high") {
+    if (usable.every((m) => m.method === "scorecard" || m.method === "risk-factor-summation")) {
+      reservations.push("Scorecard and risk factor summation start from the same anchor, so their agreement is one piece of evidence, not two.");
+    }
+    const filled = usable.reduce((n, m) => n + (m.defaulted?.length ?? 0), 0);
+    if (filled > 0) reservations.push(`${filled} rating${filled > 1 ? "s were" : " was"} missing or unreadable and filled in as neutral; the method notes name ${filled > 1 ? "them" : "it"}.`);
+    if (reservations.length > 0) confidence = "medium";
+  }
+
   const parts: string[] = [];
   parts.push(`${usable.length} of ${methods.length} methods produced a number. Median ${fmt(median)}, range ${fmt(low)} to ${fmt(high)}.`);
   if (usable.length === 1) parts.push("One method alone is a data point, not a triangulation.");
   else if (high === 0) parts.push("Every method came out at zero, which usually means the round is larger than the anchor or the revenue plan supports. Check the method notes before reading anything into the range.");
+  else if (reservations.length > 0) parts.push(`All methods sit within 20 percent of the median, but confidence is held at medium. ${reservations.join(" ")}`);
   else if (confidence === "high") parts.push("All methods sit within 20 percent of the median. The inputs tell a consistent story; this range is a defensible opening position.");
   else if (confidence === "medium") parts.push("Methods sit within 50 percent of the median. Usable, but check which assumption separates the high and low ends before quoting a number.");
   else {

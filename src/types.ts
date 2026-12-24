@@ -103,6 +103,8 @@ export interface MethodResult {
   breakdown: Record<string, number>;
   sources: Source[];
   notes: string[];
+  /** Rating fields that were missing or unreadable and filled in with the neutral value. */
+  defaulted?: string[];
 }
 
 export type Confidence = "high" | "medium" | "low" | "none";
