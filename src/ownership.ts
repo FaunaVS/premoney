@@ -5,11 +5,16 @@ import type { Ownership, Triangulation } from "./types.ts";
  * company does the round cost? A priced round at pre-money P that raises R
  * gives the new investors R / (P + R) of the post-money company. The low end
  * of the valuation range is the most expensive end for the founder.
+ *
+ * A $0 pre-money means a method found no value to price the round against (the
+ * figures are floored at zero), so that end has no share. Reading it as "the
+ * investors take 100%" would present a floor as a term.
  */
 export function ownership(roundSizeUsd: number | undefined, t: Triangulation): Ownership | null {
   if (roundSizeUsd === undefined || !(Number.isFinite(roundSizeUsd) && roundSizeUsd > 0)) return null;
   if (t.medianUsd === null || t.lowUsd === null || t.highUsd === null) return null;
-  const share = (pre: number) => round4(roundSizeUsd / (pre + roundSizeUsd));
+  if (t.highUsd <= 0) return null;
+  const share = (pre: number) => (pre > 0 ? round4(roundSizeUsd / (pre + roundSizeUsd)) : null);
   return {
     roundSizeUsd,
     investorShareAtLow: share(t.lowUsd),

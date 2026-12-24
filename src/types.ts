@@ -122,10 +122,10 @@ export interface Triangulation {
 /** Share of the company the round costs at the low, median and high pre-money. */
 export interface Ownership {
   roundSizeUsd: number;
-  /** 0 to 1. The low pre-money is the most expensive end for the founder. */
-  investorShareAtLow: number;
-  investorShareAtMedian: number;
-  investorShareAtHigh: number;
+  /** 0 to 1, null when that pre-money is $0. The low pre-money is the most expensive end for the founder. */
+  investorShareAtLow: number | null;
+  investorShareAtMedian: number | null;
+  investorShareAtHigh: number | null;
   basis: string;
 }
 

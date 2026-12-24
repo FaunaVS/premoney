@@ -20,16 +20,37 @@ test("no ownership without a round size or without a number", () => {
   assert.equal(ownership(250_000, triangulate([m("scorecard", null)])), null);
 });
 
-test("a zero pre-money gives the round the whole company, not NaN", () => {
-  const o = ownership(250_000, triangulate([m("scorecard", 0)]))!;
-  assert.equal(o.investorShareAtLow, 1);
+test("a $0 end of the range has no share instead of 100%", () => {
+  const o = ownership(250_000, triangulate([m("berkus", 750_000), m("scorecard", 1_000_000), m("vc-method", 0)]))!;
+  assert.equal(o.investorShareAtLow, null);
+  assert.equal(o.investorShareAtMedian, 0.25);
+  assert.equal(o.investorShareAtHigh, 0.2);
+});
+
+test("a $0 median leaves only the high end", () => {
+  const o = ownership(250_000, triangulate([m("berkus", 0), m("scorecard", 0), m("vc-method", 750_000)]))!;
+  assert.equal(o.investorShareAtLow, null);
+  assert.equal(o.investorShareAtMedian, null);
+  assert.equal(o.investorShareAtHigh, 0.25);
+});
+
+test("no ownership when every method is at $0", () => {
+  assert.equal(ownership(250_000, triangulate([m("scorecard", 0)])), null);
+});
+
+test("the report never says the investors take 100% because one method is $0", () => {
+  const input = exampleInput();
+  input.vc!.exitYearRevenueUsd = 0;
+  const report = formatMarkdown(valuate(input));
+  assert.doesNotMatch(report, /100\.0%/);
+  assert.match(report, /No share is given where the pre-money is \$0/);
 });
 
 test("valuate and the Markdown report carry the ownership line", () => {
   const r = valuate(exampleInput());
   assert.ok(r.ownership);
-  assert.ok(r.ownership.investorShareAtLow >= r.ownership.investorShareAtMedian);
-  assert.ok(r.ownership.investorShareAtMedian >= r.ownership.investorShareAtHigh);
+  assert.ok(r.ownership.investorShareAtLow! >= r.ownership.investorShareAtMedian!);
+  assert.ok(r.ownership.investorShareAtMedian! >= r.ownership.investorShareAtHigh!);
   assert.match(formatMarkdown(r), /Raising \$500k at this range gives the investors \d+\.\d% to \d+\.\d% of the company/);
   const noRound = exampleInput();
   delete noRound.company.roundSizeUsd;
