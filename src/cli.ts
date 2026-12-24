@@ -16,9 +16,16 @@ Usage:
 With "example", --format applies with --run; the example input itself is always JSON.
 Input shape: see README.md or run "premoney example".`;
 
+const FORMATS = ["json", "md", "markdown"];
+
 function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  const format = flag(rest, "--format") ?? "json";
+  const requested = flag(rest, "--format");
+  if (rest.includes("--format") && (requested === undefined || !FORMATS.includes(requested))) {
+    console.error(`--format needs one of ${FORMATS.join(", ")}${requested === undefined ? "" : `, not "${requested}"`}.`);
+    return 2;
+  }
+  const format = requested ?? "json";
   if (!cmd || cmd === "--help" || cmd === "-h") {
     console.log(USAGE);
     return 0;

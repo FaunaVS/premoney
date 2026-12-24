@@ -48,3 +48,16 @@ test("compute on input that is not an object prints one line and exits 2", () =>
     assert.doesNotMatch(r.stderr, /TypeError/, `input ${input}`);
   }
 });
+
+test("an unknown or missing --format value is reported, not ignored", () => {
+  for (const args of [["example", "--run", "--format", "xml"], ["example", "--run", "--format"]]) {
+    const r = spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8" });
+    assert.equal(r.status, 2, args.join(" "));
+    assert.match(r.stderr, /--format needs one of json, md, markdown/, args.join(" "));
+    assert.equal(r.stdout, "", args.join(" "));
+  }
+});
+
+test("--format markdown is accepted as an alias of md", () => {
+  assert.match(run("example", "--run", "--format", "markdown"), /^# Pre-money valuation:/);
+});
