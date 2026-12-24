@@ -6,6 +6,9 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ### Fixed
 
+- A `berkus`, `scorecard` or `riskFactor` block that is empty, misspelled or not an object no longer runs on neutral values and reports high confidence; the method is left out and the result says why.
+- Unknown field names in the input and in the rating blocks are reported.
+- Confidence is no longer `high` when a rating was filled in as neutral, or when only Scorecard and Risk Factor Summation, which share one anchor, agree.
 - `premoney compute` with a file that does not exist, or with input that is `null`, a number or an array, now prints one line and exits with code 2 instead of a Node stack trace.
 - A negative or non numeric `company.roundSizeUsd` is reported as such instead of as a region without benchmarks. A numeric string such as `"500000"` is read as a number.
 - When the median is zero, triangulation no longer reports high confidence and a consistent story. Two methods at $0 and one at $5M used to read as agreement; the result is now low confidence with a null spread, and an all-zero result says why.

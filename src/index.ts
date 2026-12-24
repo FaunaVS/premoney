@@ -5,6 +5,7 @@ import { scorecard, type ScorecardAnchor } from "./methods/scorecard.ts";
 import { riskFactorSummation } from "./methods/riskFactor.ts";
 import { vcMethod } from "./methods/vcMethod.ts";
 import { triangulate } from "./triangulate.ts";
+import { unknownKeyNotes } from "./inputs.ts";
 
 export * from "./types.ts";
 export { berkus, BERKUS_FACTORS, BERKUS_MAX_PER_FACTOR_USD } from "./methods/berkus.ts";
@@ -21,7 +22,7 @@ export { exampleInput } from "./example.ts";
  * Anchors given by the caller always win over the bundled benchmarks.
  */
 export function valuate(input: ValuationInput): ValuationResult {
-  const notes: string[] = [];
+  const notes: string[] = unknownKeyNotes(input, ["company", "anchors", "berkus", "scorecard", "riskFactor", "vc"], "input");
   // Region and stage are matched exactly against the benchmarks, so accept any casing.
   const company = { ...input.company };
   if (typeof company.region === "string") company.region = company.region.trim().toUpperCase() as typeof company.region;
@@ -64,9 +65,10 @@ export function valuate(input: ValuationInput): ValuationResult {
   }
 
   const methods: MethodResult[] = [];
-  if (input.berkus) methods.push(berkus(input.berkus, input.anchors ?? {}));
-  if (input.scorecard) methods.push(scorecard(input.scorecard, anchor));
-  if (input.riskFactor) methods.push(riskFactorSummation(input.riskFactor, anchor));
+  // Any value other than a missing or null block is checked, so a malformed one is reported.
+  if (input.berkus != null) methods.push(berkus(input.berkus, input.anchors ?? {}));
+  if (input.scorecard != null) methods.push(scorecard(input.scorecard, anchor));
+  if (input.riskFactor != null) methods.push(riskFactorSummation(input.riskFactor, anchor));
   if (input.vc) methods.push(vcMethod(input.vc, company.sector));
   if (methods.length === 0) notes.push("No method inputs given. Provide at least one of berkus, scorecard, riskFactor, vc.");
 
