@@ -1,5 +1,6 @@
 import type { Anchors, BerkusInputs, MethodResult } from "../types.ts";
 import { fmt } from "../benchmarks.ts";
+import { fieldsOf, readNumber, unansweredNote, unknownKeyNotes } from "../inputs.ts";
 
 export const BERKUS_MAX_PER_FACTOR_USD = 500_000;
 
@@ -27,8 +28,18 @@ export function berkus(inputs: BerkusInputs, anchors: Anchors = {}): MethodResul
   let total = 0;
   if (scale !== requested) notes.push(`anchors.berkusScale ${JSON.stringify(requested)} is not a number of 0 or more; using 1.`);
 
+  const fields = fieldsOf(inputs);
+  notes.push(...unknownKeyNotes(inputs, BERKUS_FACTORS.map((f) => f.key), "berkus"));
+  const sources = [{ label: "Dave Berkus, The Berkus Method, as revised 2016", url: "https://berkonomics.com/?p=2752", asOf: "2016" }];
+  if (BERKUS_FACTORS.every(({ key }) => Number.isNaN(readNumber(fields[key])))) {
+    return { method: "berkus", preMoneyUsd: null, basis: [], breakdown: {}, sources, notes: [...notes, unansweredNote("berkus")] };
+  }
+  const defaulted: string[] = [];
+
   for (const { key, label } of BERKUS_FACTORS) {
-    const score = clamp01(inputs[key], key, notes);
+    const read = readNumber(fields[key]);
+    if (Number.isNaN(read)) defaulted.push(key);
+    const score = clamp01(read, key, notes);
     const value = Math.round(score * cap);
     breakdown[key] = value;
     total += value;
@@ -42,8 +53,9 @@ export function berkus(inputs: BerkusInputs, anchors: Anchors = {}): MethodResul
     preMoneyUsd: total,
     basis,
     breakdown,
-    sources: [{ label: "Dave Berkus, The Berkus Method, as revised 2016", url: "https://berkonomics.com/?p=2752", asOf: "2016" }],
+    sources,
     notes,
+    defaulted,
   };
 }
 

@@ -1,5 +1,6 @@
 import type { MethodResult, RiskFactorInputs, RiskRating, Source } from "../types.ts";
 import { fmt } from "../benchmarks.ts";
+import { fieldsOf, readNumber, unansweredNote, unknownKeyNotes } from "../inputs.ts";
 import type { ScorecardAnchor } from "./scorecard.ts";
 
 export const RISK_STEP_USD = 250_000;
@@ -28,6 +29,11 @@ export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardA
   const sources: Source[] = [
     { label: "Ohio TechAngels, Risk Factor Summation Method", url: "https://www.angelcapitalassociation.org/", asOf: "2009" },
   ];
+  const fields = fieldsOf(inputs);
+  const unknown = unknownKeyNotes(inputs, RISK_FACTORS.map((f) => f.key), "riskFactor");
+  if (RISK_FACTORS.every(({ key }) => !isRating(readNumber(fields[key])))) {
+    return { method: "risk-factor-summation", preMoneyUsd: null, basis: [], breakdown: {}, sources, notes: [...unknown, unansweredNote("riskFactor")] };
+  }
   if (!anchor) {
     return {
       method: "risk-factor-summation",
@@ -35,16 +41,19 @@ export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardA
       basis: [],
       breakdown: {},
       sources,
-      notes: ["No pre-money anchor available for this input; the result notes say why. You can also provide anchors.preMoneyAnchorUsd with its source."],
+      notes: [...unknown, "No pre-money anchor available for this input; the result notes say why. You can also provide anchors.preMoneyAnchorUsd with its source."],
     };
   }
 
   const basis = [...anchor.basis];
   const breakdown: Record<string, number> = {};
-  const notes: string[] = [];
+  const notes: string[] = [...unknown];
+  const defaulted: string[] = [];
   let adjustment = 0;
   for (const { key, label } of RISK_FACTORS) {
-    const rating = validRating(inputs[key], key, notes);
+    const read = readNumber(fields[key]);
+    if (!isRating(read)) defaulted.push(key);
+    const rating = validRating(read, key, notes);
     const delta = rating * RISK_STEP_USD;
     breakdown[key] = delta;
     adjustment += delta;
@@ -54,11 +63,15 @@ export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardA
   basis.push(`Anchor ${fmt(anchor.preMoneyUsd)} ${adjustment >= 0 ? "+" : "-"} ${fmt(Math.abs(adjustment))} = ${fmt(preMoney)}.`);
   if (anchor.preMoneyUsd + adjustment < 0) notes.push("Adjustments pushed the value below zero; floored at zero.");
 
-  return { method: "risk-factor-summation", preMoneyUsd: Math.round(preMoney), basis, breakdown, sources: [anchor.source, ...sources], notes };
+  return { method: "risk-factor-summation", preMoneyUsd: Math.round(preMoney), basis, breakdown, sources: [anchor.source, ...sources], notes, defaulted };
 }
 
-function validRating(value: RiskRating | undefined, key: string, notes: string[]): RiskRating {
-  if (value === undefined || ![-2, -1, 0, 1, 2].includes(value)) {
+function isRating(value: number): value is RiskRating {
+  return [-2, -1, 0, 1, 2].includes(value);
+}
+
+function validRating(value: number, key: string, notes: string[]): RiskRating {
+  if (!isRating(value)) {
     notes.push(`Risk factor "${key}" missing or out of range, treated as neutral (0).`);
     return 0;
   }
