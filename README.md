@@ -125,7 +125,7 @@ Every method can be called on its own too: `berkus`, `scorecard`, `riskFactorSum
 
 Only `company` is required, with `region`, `stage` and `sector`. Each method runs when its block is present and is skipped otherwise, so you can start with one method and add the rest later.
 
-A value of the wrong type or out of range is never used silently. It is replaced by a neutral value, or the method does not run, and the result notes say which field it was.
+A value of the wrong type or out of range is never used silently. It is replaced by a neutral value, or the method does not run, and the result notes say which field it was. A `berkus`, `scorecard` or `riskFactor` block with no readable rating does not run at all. Ratings must be numbers, not strings such as `"0.6"`, and unknown field names are reported.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -156,12 +156,14 @@ premoney reports the spread rather than hiding it:
 
 | Confidence | Meaning |
 | --- | --- |
-| high | Every method within 20 percent of the median |
+| high | Every method within 20 percent of the median, with no rating filled in and more than the shared anchor behind the agreement |
 | medium | Within 50 percent |
 | low | Wider than that, or only one method could run |
 | none | No method could run |
 
 When the methods disagree, the explanation names the outlier and says which input to question first.
+
+When `company.roundSizeUsd` is given, the result also says what the round costs: the share of the company the investors get at the low, median and high pre-money (`ownership` in the JSON). It uses round / (pre-money + round) and leaves out option pool top-ups, pro rata rights and later rounds. An end of the range where the pre-money is $0 gets no share (`null` in the JSON) rather than 100 percent, because that zero is a floor and not a price.
 
 ## The methods
 
