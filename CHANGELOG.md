@@ -4,6 +4,10 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Added
+
+- `ownership` in the result, and one line in the Markdown report: when `company.roundSizeUsd` is given, the share of the company the round costs at the low, median and high pre-money, using round / (pre-money + round). A $0 pre-money gets no share instead of 100 percent.
+
 ### Fixed
 
 - A `berkus`, `scorecard` or `riskFactor` block that is empty, misspelled or not an object no longer runs on neutral values and reports high confidence; the method is left out and the result says why.
