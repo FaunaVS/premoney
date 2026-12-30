@@ -38,6 +38,11 @@ export function valuate(input: ValuationInput): ValuationResult {
       delete company.roundSizeUsd;
     }
   }
+  // Both fields mean the money raised in this round, so two different amounts contradict each other.
+  const investment = input.vc?.investmentUsd;
+  if (company.roundSizeUsd !== undefined && Number.isFinite(investment) && investment !== company.roundSizeUsd) {
+    notes.push(`company.roundSizeUsd is ${company.roundSizeUsd} but vc.investmentUsd is ${investment}. Both mean the money raised in this round, so they should match. The VC method uses vc.investmentUsd.`);
+  }
 
   let anchor: ScorecardAnchor | null = null;
   const supplied = input.anchors?.preMoneyAnchorUsd;
