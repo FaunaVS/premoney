@@ -10,6 +10,9 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ### Fixed
 
+- An unknown option or a stray argument, such as `--formt md`, is reported with exit code 2 instead of being ignored, and `--format=md` works.
+- An input file that starts with a byte order mark, as Windows tools often write it, is read instead of being rejected as invalid JSON.
+- `premoney --version` prints the version.
 - A `berkus`, `scorecard` or `riskFactor` block that is empty, misspelled or not an object no longer runs on neutral values and reports high confidence; the method is left out and the result says why.
 - Unknown field names in the input and in the rating blocks are reported.
 - Confidence is no longer `high` when a rating was filled in as neutral, or when only Scorecard and Risk Factor Summation, which share one anchor, agree.
