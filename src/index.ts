@@ -5,6 +5,7 @@ import { scorecard, type ScorecardAnchor } from "./methods/scorecard.ts";
 import { riskFactorSummation } from "./methods/riskFactor.ts";
 import { vcMethod } from "./methods/vcMethod.ts";
 import { triangulate } from "./triangulate.ts";
+import { ownership } from "./ownership.ts";
 
 export * from "./types.ts";
 export { berkus, BERKUS_FACTORS, BERKUS_MAX_PER_FACTOR_USD } from "./methods/berkus.ts";
@@ -12,6 +13,7 @@ export { scorecard, SCORECARD_WEIGHTS } from "./methods/scorecard.ts";
 export { riskFactorSummation, RISK_FACTORS, RISK_STEP_USD } from "./methods/riskFactor.ts";
 export { vcMethod } from "./methods/vcMethod.ts";
 export { triangulate } from "./triangulate.ts";
+export { ownership } from "./ownership.ts";
 export { resolveAnchor, resolveExitMultiple, anchorRows, exitMultipleRows, fmt } from "./benchmarks.ts";
 export { formatMarkdown } from "./format.ts";
 export { exampleInput } from "./example.ts";
@@ -72,7 +74,8 @@ export function valuate(input: ValuationInput): ValuationResult {
 
   notes.push("A pre-revenue valuation is a negotiating anchor, not a fact. Quote the range and the reasoning, never a single number on its own.");
 
-  return { company, methods, triangulation: triangulate(methods), notes, generatedAt: new Date().toISOString() };
+  const triangulation = triangulate(methods);
+  return { company, methods, triangulation, ownership: ownership(company.roundSizeUsd, triangulation), notes, generatedAt: new Date().toISOString() };
 }
 
 function fmtUsd(n: number): string {

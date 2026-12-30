@@ -4,6 +4,10 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
+### Added
+
+- `ownership` in the result, and one line in the Markdown report: when `company.roundSizeUsd` is given, the share of the company the round costs at the low, median and high pre-money, using round / (pre-money + round). A $0 pre-money gets no share instead of 100 percent.
+
 ### Fixed
 
 - `premoney compute` with a file that does not exist, or with input that is `null`, a number or an array, now prints one line and exits with code 2 instead of a Node stack trace.
