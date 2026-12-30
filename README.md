@@ -142,7 +142,7 @@ A value of the wrong type or out of range is never used silently. It is replaced
 | `riskFactor.*` | 12 ratings, -2 to +2 | `management`, `stage`, `legislation`, `manufacturing`, `sales`, `funding`, `competition`, `technology`, `litigation`, `international`, `reputation`, `exit`. +2 means the risk is far below average. |
 | `vc.exitYearRevenueUsd` | number | Projected revenue in the exit year, year five by convention. Required when `vc` is present. |
 | `vc.targetMultiple` | number | Return the investor targets, 1 or more. 10 to 30 is typical at pre-seed. Required when `vc` is present; a missing or smaller value stops the VC method rather than being replaced. |
-| `vc.investmentUsd` | number | Money coming in this round. Required when `vc` is present. |
+| `vc.investmentUsd` | number | Money coming in this round, the same amount as `company.roundSizeUsd`. If the two differ, the result says so. Required when `vc` is present. |
 | `vc.expectedFutureDilution` | number, 0 to below 1 | Share given away in later rounds before exit, as a fraction: `0.4` is 40 percent. Default 0. A value outside the range stops the VC method rather than being replaced. |
 | `vc.exitMultipleOverride` | number | Replaces the sector EV/Sales multiple from the benchmark file. Must be above 0. |
 
