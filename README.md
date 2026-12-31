@@ -173,7 +173,7 @@ When `company.roundSizeUsd` is given, the result also says what the round costs:
 
 **Risk Factor Summation** (Ohio TechAngels). Same anchor, moved 250k USD per notch across twelve risks rated from -2 to +2.
 
-**VC method** (William Sahlman). Exit value is exit-year revenue times the sector's EV/Sales multiple. Divide by the investor's target multiple, thin it for the dilution expected before exit, subtract this round. Public multiples overstate private exits; the output says so.
+**VC method** (William Sahlman). Exit value is exit-year revenue times the sector's EV/Sales multiple. Divide by the investor's target multiple, thin it for the dilution expected before exit, subtract this round. Public multiples overstate private exits; the output says so. A multiple with a known caveat, such as `fintech`, which includes lenders' debt, carries its own note.
 
 Each method stays faithful to its published source. Variants are welcome as new methods, not as changes to an existing one.
 

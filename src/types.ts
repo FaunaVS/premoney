@@ -159,6 +159,8 @@ export interface AnchorRow {
 export interface ExitMultipleRow {
   sector: string;
   label: string;
+  /** Caveat printed with every result that uses this row's multiple. */
+  note?: string;
   evToSales: number;
   source: string;
   url: string;

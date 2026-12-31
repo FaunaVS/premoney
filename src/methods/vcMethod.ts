@@ -50,6 +50,7 @@ export function vcMethod(inputs: VcMethodInputs, sector: string | undefined): Me
       };
     }
     multiple = row.evToSales;
+    if (row.note) notes.push(row.note);
     sources.unshift({ label: `${row.source}, ${row.label}`, url: row.url, asOf: row.asOf });
     basis.push(`Sector "${row.label}" trades at ${multiple.toFixed(2)}x EV/Sales (${row.source}, ${row.asOf}). Public multiples overstate what a private buyer pays; treat this as the optimistic end.`);
   }
