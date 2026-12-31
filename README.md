@@ -139,6 +139,7 @@ A value of the wrong type or out of range is never used silently. It is replaced
 | `anchors.berkusScale` | number | Shrinks the Berkus cap for markets with smaller rounds. `1` is the original 500k USD per factor. |
 | `berkus.*` | 5 numbers, 0 to 1 | `soundIdea`, `prototype`, `qualityTeam`, `strategicRelationships`, `productRollout`. |
 | `scorecard.*` | 7 ratios | `team`, `market`, `product`, `competition`, `salesMarketing`, `additionalInvestment`, `other`. `1` is an average peer, `1.25` is 25 percent stronger. |
+| `anchors.riskFactorScale` | number | Shrinks the 250k USD Risk Factor Summation step for markets with smaller rounds. `1` is the original. |
 | `riskFactor.*` | 12 ratings, -2 to +2 | `management`, `stage`, `legislation`, `manufacturing`, `sales`, `funding`, `competition`, `technology`, `litigation`, `international`, `reputation`, `exit`. +2 means the risk is far below average. |
 | `vc.exitYearRevenueUsd` | number | Projected revenue in the exit year, year five by convention. Required when `vc` is present. |
 | `vc.targetMultiple` | number | Return the investor targets, 1 or more. 10 to 30 is typical at pre-seed. Required when `vc` is present; a missing or smaller value stops the VC method rather than being replaced. |

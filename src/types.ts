@@ -23,6 +23,8 @@ export interface Anchors {
   anchorSource?: string;
   /** Multiplier applied to the Berkus per-factor cap. 1 = the original 500k USD per factor. */
   berkusScale?: number;
+  /** Multiplier applied to the risk factor summation step. 1 = the original 250k USD per notch. */
+  riskFactorScale?: number;
 }
 
 /** Each factor scored from 0 (absent) to 1 (fully achieved). */

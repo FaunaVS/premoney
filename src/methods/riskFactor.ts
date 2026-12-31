@@ -1,4 +1,4 @@
-import type { MethodResult, RiskFactorInputs, RiskRating, Source } from "../types.ts";
+import type { Anchors, MethodResult, RiskFactorInputs, RiskRating, Source } from "../types.ts";
 import { fmt } from "../benchmarks.ts";
 import { fieldsOf, readNumber, unansweredNote, unknownKeyNotes } from "../inputs.ts";
 import type { ScorecardAnchor } from "./scorecard.ts";
@@ -24,8 +24,12 @@ export const RISK_FACTORS: Array<{ key: keyof RiskFactorInputs; label: string }>
  * Risk Factor Summation (Ohio TechAngels): start from the same regional
  * anchor and move it 250k USD per notch across twelve risks, each rated from
  * -2 to +2. Positive ratings mean the risk is lower than average.
+ *
+ * The 250k step was set for anchors of a few million USD. A market with much
+ * smaller rounds can scale it, as Berkus caps can be scaled; the default stays
+ * the published figure and the result records any other value.
  */
-export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardAnchor | null): MethodResult {
+export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardAnchor | null, anchors: Anchors = {}): MethodResult {
   const sources: Source[] = [
     { label: "Ohio TechAngels, Risk Factor Summation Method", url: "https://www.angelcapitalassociation.org/", asOf: "2009" },
   ];
@@ -49,12 +53,17 @@ export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardA
   const breakdown: Record<string, number> = {};
   const notes: string[] = [...unknown];
   const defaulted: string[] = [];
+  const requested = anchors.riskFactorScale ?? 1;
+  const scale = Number.isFinite(requested) && requested >= 0 ? requested : 1;
+  if (scale !== requested) notes.push(`anchors.riskFactorScale ${JSON.stringify(requested)} is not a number of 0 or more; using 1.`);
+  const step = RISK_STEP_USD * scale;
+  if (scale !== 1) notes.push(`Risk factor step scaled by ${scale} to ${fmt(step)} on request; the original method uses ${fmt(RISK_STEP_USD)}.`);
   let adjustment = 0;
   for (const { key, label } of RISK_FACTORS) {
     const read = readNumber(fields[key]);
     if (!isRating(read)) defaulted.push(key);
     const rating = validRating(read, key, notes);
-    const delta = rating * RISK_STEP_USD;
+    const delta = Math.round(rating * step);
     breakdown[key] = delta;
     adjustment += delta;
     if (rating !== 0) basis.push(`${label}: ${rating > 0 ? "+" : ""}${rating} notch = ${delta >= 0 ? "+" : ""}${fmt(delta)}.`);
@@ -62,6 +71,10 @@ export function riskFactorSummation(inputs: RiskFactorInputs, anchor: ScorecardA
   const preMoney = Math.max(0, anchor.preMoneyUsd + adjustment);
   basis.push(`Anchor ${fmt(anchor.preMoneyUsd)} ${adjustment >= 0 ? "+" : "-"} ${fmt(Math.abs(adjustment))} = ${fmt(preMoney)}.`);
   if (anchor.preMoneyUsd + adjustment < 0) notes.push("Adjustments pushed the value below zero; floored at zero.");
+  // Half the anchor or more moving on the ratings means the step is large for this market.
+  if (anchor.preMoneyUsd > 0 && adjustment !== 0 && Math.abs(adjustment) >= anchor.preMoneyUsd / 2) {
+    notes.push(`The ratings move ${fmt(Math.abs(adjustment))} against an anchor of ${fmt(anchor.preMoneyUsd)}. The ${fmt(step)} step may be too large for this market; anchors.riskFactorScale shrinks it.`);
+  }
 
   return { method: "risk-factor-summation", preMoneyUsd: Math.round(preMoney), basis, breakdown, sources: [anchor.source, ...sources], notes, defaulted };
 }

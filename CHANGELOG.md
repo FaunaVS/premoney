@@ -6,6 +6,7 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ### Added
 
+- `anchors.riskFactorScale` shrinks the Risk Factor Summation step for markets with smaller rounds, and a note says when the ratings move half the anchor or more. The default is unchanged.
 - `ownership` in the result, and one line in the Markdown report: when `company.roundSizeUsd` is given, the share of the company the round costs at the low, median and high pre-money, using round / (pre-money + round). A $0 pre-money gets no share instead of 100 percent.
 
 ### Fixed
