@@ -7,9 +7,16 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 ### Added
 
 - `anchors.riskFactorScale` shrinks the Risk Factor Summation step for markets with smaller rounds, and a note says when the ratings move half the anchor or more. The default is unchanged.
+- `ownership` in the result, and one line in the Markdown report: when `company.roundSizeUsd` is given, the share of the company the round costs at the low, median and high pre-money, using round / (pre-money + round). A $0 pre-money gets no share instead of 100 percent.
 
 ### Fixed
 
+- An unknown option or a stray argument, such as `--formt md`, is reported with exit code 2 instead of being ignored, and `--format=md` works.
+- An input file that starts with a byte order mark, as Windows tools often write it, is read instead of being rejected as invalid JSON.
+- `premoney --version` prints the version.
+- A `berkus`, `scorecard` or `riskFactor` block that is empty, misspelled or not an object no longer runs on neutral values and reports high confidence; the method is left out and the result says why.
+- Unknown field names in the input and in the rating blocks are reported.
+- Confidence is no longer `high` when a rating was filled in as neutral, or when only Scorecard and Risk Factor Summation, which share one anchor, agree.
 - `premoney compute` with a file that does not exist, or with input that is `null`, a number or an array, now prints one line and exits with code 2 instead of a Node stack trace.
 - A negative or non numeric `company.roundSizeUsd` is reported as such instead of as a region without benchmarks. A numeric string such as `"500000"` is read as a number.
 - When the median is zero, triangulation no longer reports high confidence and a consistent story. Two methods at $0 and one at $5M used to read as agreement; the result is now low confidence with a null spread, and an all-zero result says why.

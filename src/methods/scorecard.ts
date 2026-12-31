@@ -1,5 +1,6 @@
 import type { MethodResult, ScorecardInputs, Source } from "../types.ts";
 import { fmt } from "../benchmarks.ts";
+import { fieldsOf, readNumber, unansweredNote, unknownKeyNotes } from "../inputs.ts";
 
 export const SCORECARD_WEIGHTS: Array<{ key: keyof ScorecardInputs; weight: number; label: string }> = [
   { key: "team", weight: 0.3, label: "Strength of the team" },
@@ -26,6 +27,11 @@ export function scorecard(inputs: ScorecardInputs, anchor: ScorecardAnchor | nul
   const sources: Source[] = [
     { label: "Bill Payne, Scorecard Valuation Methodology", url: "https://billpayne.com/", asOf: "2011" },
   ];
+  const fields = fieldsOf(inputs);
+  const unknown = unknownKeyNotes(inputs, SCORECARD_WEIGHTS.map((w) => w.key), "scorecard");
+  if (SCORECARD_WEIGHTS.every(({ key }) => !(readNumber(fields[key]) >= 0))) {
+    return { method: "scorecard", preMoneyUsd: null, basis: [], breakdown: {}, sources, notes: [...unknown, unansweredNote("scorecard")] };
+  }
   if (!anchor) {
     return {
       method: "scorecard",
@@ -33,16 +39,19 @@ export function scorecard(inputs: ScorecardInputs, anchor: ScorecardAnchor | nul
       basis: [],
       breakdown: {},
       sources,
-      notes: ["No pre-money anchor available for this input; the result notes say why. You can also provide anchors.preMoneyAnchorUsd with its source."],
+      notes: [...unknown, "No pre-money anchor available for this input; the result notes say why. You can also provide anchors.preMoneyAnchorUsd with its source."],
     };
   }
 
   const basis = [...anchor.basis];
   const breakdown: Record<string, number> = {};
-  const notes: string[] = [];
+  const notes: string[] = [...unknown];
+  const defaulted: string[] = [];
   let factor = 0;
   for (const { key, weight, label } of SCORECARD_WEIGHTS) {
-    const ratio = sane(inputs[key], key, notes);
+    const read = readNumber(fields[key]);
+    if (!(read >= 0)) defaulted.push(key);
+    const ratio = sane(read, key, notes);
     const contribution = weight * ratio;
     factor += contribution;
     breakdown[key] = Math.round(contribution * anchor.preMoneyUsd);
@@ -52,7 +61,7 @@ export function scorecard(inputs: ScorecardInputs, anchor: ScorecardAnchor | nul
   if (anchor.preMoneyUsd < 0) notes.push("The anchor is below zero, which means the round is larger than the benchmark post-money; floored at zero.");
   basis.push(`Weighted factor ${factor.toFixed(3)} x anchor ${fmt(anchor.preMoneyUsd)} = ${fmt(preMoney)}.`);
 
-  return { method: "scorecard", preMoneyUsd: preMoney, basis, breakdown, sources: [anchor.source, ...sources], notes };
+  return { method: "scorecard", preMoneyUsd: preMoney, basis, breakdown, sources: [anchor.source, ...sources], notes, defaulted };
 }
 
 function sane(value: number, key: string, notes: string[]): number {

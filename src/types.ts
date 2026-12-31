@@ -105,6 +105,8 @@ export interface MethodResult {
   breakdown: Record<string, number>;
   sources: Source[];
   notes: string[];
+  /** Rating fields that were missing or unreadable and filled in with the neutral value. */
+  defaulted?: string[];
 }
 
 export type Confidence = "high" | "medium" | "low" | "none";
@@ -121,10 +123,22 @@ export interface Triangulation {
   explanation: string;
 }
 
+/** Share of the company the round costs at the low, median and high pre-money. */
+export interface Ownership {
+  roundSizeUsd: number;
+  /** 0 to 1, null when that pre-money is $0. The low pre-money is the most expensive end for the founder. */
+  investorShareAtLow: number | null;
+  investorShareAtMedian: number | null;
+  investorShareAtHigh: number | null;
+  basis: string;
+}
+
 export interface ValuationResult {
   company: CompanyProfile;
   methods: MethodResult[];
   triangulation: Triangulation;
+  /** Null when company.roundSizeUsd is not given or no method produced a number. */
+  ownership: Ownership | null;
   notes: string[];
   generatedAt: string;
 }
